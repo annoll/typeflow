@@ -150,7 +150,7 @@ These are the single source of truth.
 | Metric | Definition |
 |---|---|
 | **WPM** | (characters in correctly completed words + their spaces + correct prefix of the unfinished last word) ÷ 5 ÷ minutes |
-| **Raw WPM** | All typed characters including spaces ÷ 5 ÷ minutes |
+| **Raw WPM** | All character keystrokes including spaces, even ones later deleted, ÷ 5 ÷ minutes. Backspace is not counted. |
 | **Accuracy** | Correct character keystrokes ÷ all character keystrokes × 100. Corrected mistakes still count. Backspace is not counted. |
 | **Consistency** | max(0, 1 − standard deviation ÷ mean) × 100, using per-second raw WPM |
 
