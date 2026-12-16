@@ -84,7 +84,7 @@ Shadow only on floating layers (menus, dialogs). The one exception is the presse
 | **Toggle** | Punctuation, numbers, settings. Visible label, not color alone. |
 | **TopNav** | Wordmark left, links right. Active link: `text` plus 2px accent underline. |
 | **ConfigBar** | One row of controls above the text. Collapses to a single "Test settings" button on mobile. |
-| **TypingArea** | 3 visible lines, no card or border. Current line stays in the middle after line one. |
+| **TypingArea** | 3 visible lines, no card, border or focus outline. Current line stays in the middle after line one. Without focus: text at 30% opacity with a centered click or tap prompt. |
 | **Caret** | 2px accent line (default), block, or underline. Blinks only when idle. |
 | **Character states** | Untyped: `text-untyped`. Correct: `text`. Incorrect: `error` plus underline. Extra: `error` plus dotted underline. Missed: underline in `error`. |
 | **MetricStat** | `caption` label over mono value. |

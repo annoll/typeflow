@@ -126,3 +126,13 @@
     }
   }
 }
+
+/* Set by useHideChrome while a test is running. */
+.typing-chrome {
+  transition: opacity 200ms var(--ease-standard);
+}
+
+[data-typing] .typing-chrome {
+  opacity: 0;
+  pointer-events: none;
+}

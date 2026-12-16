@@ -24,6 +24,7 @@ export default function TypingTest() {
     <div className="flex flex-col gap-6">
       <h1 className="sr-only">Typing test</h1>
       <div
+        className="typing-chrome"
         onPointerDownCapture={() => setFocusOnStart(true)}
         onKeyDownCapture={() => setFocusOnStart(false)}
       >

@@ -76,5 +76,8 @@ export function useTypingTest(preferences: Preferences) {
     dispatch({ type: "restart", mode, words: newWords() });
   }
 
-  return { state, inputRef, handleInput, restart };
+  const pause = () => dispatch({ type: "pause", at: performance.now() });
+  const resume = () => dispatch({ type: "resume", at: performance.now() });
+
+  return { state, inputRef, handleInput, restart, pause, resume };
 }

@@ -5,12 +5,20 @@ type TypingInputProps = {
   ref: Ref<HTMLInputElement>;
   maxLength: number;
   onInput: (value: string, inputType: string) => void;
+  onFocusChange: (isFocused: boolean) => void;
+  onCapsLockChange: (isOn: boolean) => void;
 };
 
 const CARET_KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "Home", "End"];
 
 /** Invisible but focusable. 16px text stops mobile browsers from zooming. */
-export function TypingInput({ ref, maxLength, onInput }: TypingInputProps) {
+export function TypingInput({
+  ref,
+  maxLength,
+  onInput,
+  onFocusChange,
+  onCapsLockChange,
+}: TypingInputProps) {
   return (
     <input
       ref={ref}
@@ -29,7 +37,13 @@ export function TypingInput({ ref, maxLength, onInput }: TypingInputProps) {
         onInput(event.currentTarget.value, inputType);
       }}
       // The text cursor must stay at the end.
+      onFocus={() => onFocusChange(true)}
+      onBlur={() => onFocusChange(false)}
+      onKeyUp={(event) => {
+        onCapsLockChange(event.getModifierState("CapsLock"));
+      }}
       onKeyDown={(event) => {
+        onCapsLockChange(event.getModifierState("CapsLock"));
         if (CARET_KEYS.includes(event.key)) event.preventDefault();
       }}
       onPaste={(event) => event.preventDefault()}

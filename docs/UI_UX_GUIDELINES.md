@@ -105,7 +105,8 @@ running → paused (focus lost) → running
 
 - **Ready:** text is focused on desktop. On mobile show "Tap to start typing".
 - **Running:** timer began on the first character.
-- **Paused:** dim the text and show "Click or tap to resume". Time does not count. A paused test is marked invalid for bests.
+- **Paused:** dim the text and show "Click or tap to resume". Time does not count. A paused test is marked invalid for bests. Hiding the soft keyboard also pauses.
+- **Focus:** the typing area has no outline. The caret shows focus. Without focus, the text dims and shows a click or tap prompt.
 - **Finished:** ignore typing for 500ms so trailing keystrokes do not restart or click anything.
 
 ### Keyboard

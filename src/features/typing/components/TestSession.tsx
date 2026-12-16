@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { MAX_EXTRA_CHARS } from "../engine/constants";
 import { getResult } from "../engine/engine";
 import type { Preferences } from "@/lib/preferences";
+import { useHideChrome } from "../hooks/useHideChrome";
+import { useTestControls } from "../hooks/useTestControls";
 import { useTypingTest } from "../hooks/useTypingTest";
 import { TypingArea } from "./TypingArea";
 import { TypingInput } from "./TypingInput";
@@ -43,12 +45,23 @@ type TestSessionProps = {
 };
 
 export function TestSession({ preferences, focusOnStart }: TestSessionProps) {
-  const { state, inputRef, handleInput, restart } = useTypingTest(preferences);
+  const { state, inputRef, handleInput, restart, pause, resume } =
+    useTypingTest(preferences);
+  const [isFocused, setIsFocused] = useState(false);
+  const [isCapsLockOn, setIsCapsLockOn] = useState(false);
   // A new key resets the text position for each test.
   const [testId, setTestId] = useState(0);
   const isFinished = state.status === "finished";
   const result = isFinished ? getResult(state) : null;
   const word = state.words[state.currentIndex] ?? "";
+
+  function restartTest() {
+    setTestId((id) => id + 1);
+    restart();
+  }
+
+  useHideChrome(state.status === "running");
+  useTestControls(inputRef, restartTest);
 
   // Focus on desktop only. Phones open the keyboard on tap.
   useEffect(() => {
@@ -93,17 +106,34 @@ export function TestSession({ preferences, focusOnStart }: TestSessionProps) {
         </p>
       )}
 
+      {isCapsLockOn && !isFinished && (
+        <p role="status" className="text-small text-warning">
+          Caps Lock is on
+        </p>
+      )}
+
       <div
-        className="relative cursor-text rounded-sm focus-within:outline-2 focus-within:outline-offset-8 focus-within:outline-accent"
+        className="relative cursor-text"
+        // Clicking the words must not take focus away from the input.
+        onMouseDown={(event) => event.preventDefault()}
         onClick={() => inputRef.current?.focus({ preventScroll: true })}
       >
         <TypingInput
           ref={inputRef}
           maxLength={word.length + MAX_EXTRA_CHARS + 1}
           onInput={handleInput}
+          onCapsLockChange={setIsCapsLockOn}
+          onFocusChange={(focused) => {
+            setIsFocused(focused);
+            if (focused) resume();
+            else pause();
+          }}
         />
         {/* The input stays mounted and visible so Restart can focus it. */}
-        <div hidden={isFinished}>
+        <div
+          hidden={isFinished}
+          className={isFocused ? undefined : "opacity-30"}
+        >
           <TypingArea
             key={testId}
             isRunning={state.status === "running"}
@@ -112,22 +142,26 @@ export function TestSession({ preferences, focusOnStart }: TestSessionProps) {
             currentIndex={state.currentIndex}
           />
         </div>
+        {!isFocused && !isFinished && (
+          <p className="absolute inset-0 flex items-center justify-center text-body font-medium">
+            <span className="rounded-md bg-bg px-3 py-1">
+              {state.status === "paused"
+                ? "Click or tap to resume"
+                : "Click or tap to start typing"}
+            </span>
+          </p>
+        )}
       </div>
 
       <div className="flex flex-col items-center gap-2">
         <RestartButton
           key={String(isFinished)}
           delay={isFinished ? RESTART_DELAY_MS : 0}
-          onClick={() => {
-            setTestId((id) => id + 1);
-            restart();
-          }}
+          onClick={restartTest}
         />
-        {state.status === "ready" && (
-          <p className="text-small text-text-muted">
-            Click or tap the words, then type.
-          </p>
-        )}
+        <p className="text-small text-text-muted pointer-coarse:hidden">
+          Esc to restart
+        </p>
       </div>
     </div>
   );
