@@ -160,6 +160,9 @@ These are the single source of truth.
 - Up to 8 extra characters are accepted past the end of a word.
 - Space counts as a keystroke in accuracy: correct only if the word is typed exactly.
 - A paused test is invalid for bests.
+- Generated text never repeats a word back to back.
+- Punctuation: `.` `,` `?` after about 12% of words, capitalizing the word after `.` or `?`.
+- Numbers: about 10% of words are 1 to 4 digits.
 - A result with accuracy under 50% or an idle gap over 5 seconds is shown but marked invalid. It does not affect bests or averages.
 - Bests are separate per mode, length, word list, punctuation, numbers, and input type (physical or touch).
 - Practice drills are saved but never count toward test bests.
@@ -197,4 +200,4 @@ These are the single source of truth.
 
 **Assumptions**
 - One developer builds this.
-- Word lists must come from a source whose license permits use. The source is still to be chosen.
+- Word lists are adapted from google-books-ngram-frequency (CC BY 3.0). The credit must also appear in Settings before release.

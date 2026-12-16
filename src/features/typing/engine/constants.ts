@@ -10,3 +10,11 @@ export const IDLE_LIMIT_MS = 5_000;
 
 /** Results below this accuracy (percent) are invalid. */
 export const MIN_VALID_ACCURACY = 50;
+
+/** Share of generated words that are numbers. */
+export const NUMBER_RATE = 0.1;
+
+/** Share of generated words followed by punctuation. */
+export const PUNCTUATION_RATE = 0.12;
+
+export const MAX_NUMBER_DIGITS = 4;
