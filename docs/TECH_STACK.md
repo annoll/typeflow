@@ -11,7 +11,7 @@
 | UI | React (version installed by Next.js) | |
 | Language | TypeScript, strict | Use the version `create-next-app` installs. Don't force a newer major. |
 | Styling | Tailwind CSS v4 | CSS-first config with `@theme` |
-| Package manager | pnpm | npm is fine too |
+| Package manager | npm | `package-lock.json` is committed |
 | Hosting | Vercel | Check plan terms before any commercial use |
 
 ## 2. Architecture
@@ -76,6 +76,7 @@ The full token list is in DESIGN_SYSTEM.md. Components use token classes (`bg-bg
 |---|---|---|
 | `zustand` | Small persisted settings store | Stage 1 |
 | `next-themes` | Theme without flash | Stage 1 |
+| `prettier` (dev) | Formatting | Stage 1 |
 | `lucide-react` | Icons | Stage 1 |
 | `clsx` + `tailwind-merge` | Class composition | Stage 1 |
 | `dexie` + `dexie-react-hooks` | History in IndexedDB | Stage 4 |

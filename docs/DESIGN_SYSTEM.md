@@ -41,7 +41,7 @@ One accent (indigo). Color always carries a second cue (underline, icon, or labe
 
 - **UI:** Geist Sans
 - **Typing and metrics:** Geist Mono with `tabular-nums`
-- Load both through `next/font`.
+- Load both through `next/font/local` from files in `src/app/fonts`, so builds don't depend on Google Fonts.
 - Disable font ligatures in the typing area.
 
 | Token | Mobile | Desktop (≥1024px) | Weight | Use |
