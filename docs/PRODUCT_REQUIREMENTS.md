@@ -157,6 +157,9 @@ These are the single source of truth.
 **Test rules**
 - The timer starts on the first character.
 - A restarted or abandoned test is not saved.
+- Up to 8 extra characters are accepted past the end of a word.
+- Space counts as a keystroke in accuracy: correct only if the word is typed exactly.
+- A paused test is invalid for bests.
 - A result with accuracy under 50% or an idle gap over 5 seconds is shown but marked invalid. It does not affect bests or averages.
 - Bests are separate per mode, length, word list, punctuation, numbers, and input type (physical or touch).
 - Practice drills are saved but never count toward test bests.
