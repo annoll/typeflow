@@ -97,6 +97,14 @@
   --radius-lg: 12px;
 
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --animate-blink: blink 1s steps(2, start) infinite;
+
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
 }
 
 @layer base {

@@ -38,6 +38,8 @@ function RestartButton({
 
 export default function TypingTest() {
   const { state, inputRef, handleInput, restart } = useTypingTest();
+  // A new key resets the text position for each test.
+  const [testId, setTestId] = useState(0);
   const isFinished = state.status === "finished";
   const result = isFinished ? getResult(state) : null;
   const word = state.words[state.currentIndex] ?? "";
@@ -72,7 +74,14 @@ export default function TypingTest() {
           )}
         </div>
       ) : (
-        <p className="font-mono text-h2 font-semibold">{secondsLeft}</p>
+        <p>
+          <span className="block text-caption font-medium text-text-muted">
+            Seconds left
+          </span>
+          <span className="font-mono text-h1 font-semibold tabular-nums">
+            {secondsLeft}
+          </span>
+        </p>
       )}
 
       <div
@@ -87,6 +96,8 @@ export default function TypingTest() {
         {/* The input stays mounted and visible so Restart can focus it. */}
         <div hidden={isFinished}>
           <TypingArea
+            key={testId}
+            isRunning={state.status === "running"}
             words={state.words}
             typed={state.typed}
             currentIndex={state.currentIndex}
@@ -98,7 +109,10 @@ export default function TypingTest() {
         <RestartButton
           key={String(isFinished)}
           delay={isFinished ? RESTART_DELAY_MS : 0}
-          onClick={restart}
+          onClick={() => {
+            setTestId((id) => id + 1);
+            restart();
+          }}
         />
         {state.status === "ready" && (
           <p className="text-small text-text-muted">
