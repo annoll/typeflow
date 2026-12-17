@@ -80,7 +80,8 @@ The full token list is in DESIGN_SYSTEM.md. Components use token classes (`bg-bg
 | `lucide-react` | Icons | Stage 1 |
 | `clsx` + `tailwind-merge` | Class composition | Stage 1 |
 | `dexie` + `dexie-react-hooks` | History in IndexedDB | Stage 4 |
-| `zod` | Validate imported files and stored data | Stage 4 |
+| `zod` | Validate imported files and stored data | Stage 7, with import |
+| `fake-indexeddb` (dev) | Test the repository without a browser | Stage 4 |
 | `recharts` | Result and stats charts, lazy loaded | Stage 4 |
 | `motion` | View transitions only. Try CSS first. | Stage 7 |
 | `vitest`, Testing Library | Unit and component tests | Stage 2 |

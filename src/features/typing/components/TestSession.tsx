@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { saveResult } from "@/features/results/save-result";
 import { MAX_EXTRA_CHARS } from "../engine/constants";
 import { getResult } from "../engine/engine";
 import type { TestPreferences } from "@/lib/preferences";
@@ -67,6 +68,17 @@ export function TestSession({ preferences, focusOnStart }: TestSessionProps) {
     setTestId((id) => id + 1);
     restart();
   }
+
+  // Keyed by test, because effects run again when you return to this page.
+  const savedTestRef = useRef<number | null>(null);
+  useEffect(() => {
+    if (state.status !== "finished" || savedTestRef.current === testId) return;
+    savedTestRef.current = testId;
+
+    saveResult(getResult(state), state.mode, preferences).catch((error) => {
+      console.warn("Couldn't save this result.", error);
+    });
+  }, [state, testId, preferences]);
 
   useHideChrome(state.status === "running");
   useTestControls(inputRef, restartTest);
