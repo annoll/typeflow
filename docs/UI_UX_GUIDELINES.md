@@ -119,7 +119,7 @@ running → paused (focus lost) → running
 | Ctrl/Alt + Backspace | Delete word |
 | Esc | Restart |
 | Tab | Normal focus movement. Never hijacked. |
-| Enter on results | Activates the focused "Next test" button |
+| Enter on results | Activates the focused "Next test" button. Space does nothing, to avoid skipping results by habit. |
 
 ### Touch
 - Tapping the text focuses a real input element.
