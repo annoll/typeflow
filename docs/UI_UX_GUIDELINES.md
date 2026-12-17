@@ -87,7 +87,11 @@ Desktop                                Mobile
 ```
 
 ### 4.4 Statistics
-Summary row → WPM and accuracy trends → weak keys → history. Desktop uses a table for history, mobile uses stacked rows.
+Three tabs, to limit scrolling (approved 17 December 2026). A Physical or Touch switch applies to all of them and starts on the current device.
+
+- **Overview:** summary → WPM and accuracy trends → weak keys
+- **Bests:** personal best for each setup
+- **History:** 20 tests, then "Show more". Desktop uses a table, mobile uses stacked rows.
 
 ### 4.5 Settings
 One column in groups: Appearance, Typing, Data. Changes save immediately.

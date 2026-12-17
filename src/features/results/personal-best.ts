@@ -1,7 +1,7 @@
 import type { SessionRecord } from "@/lib/db/session-repository";
 
 /** Bests are compared only within the same key. */
-function configKey(record: SessionRecord): string {
+export function configKey(record: SessionRecord): string {
   const { mode, wordList, punctuation, numbers, input } = record;
   const length = mode.kind === "time" ? mode.seconds : mode.count;
   return [mode.kind, length, wordList, punctuation, numbers, input].join("|");

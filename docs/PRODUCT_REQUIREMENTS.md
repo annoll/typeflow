@@ -167,6 +167,8 @@ These are the single source of truth.
 - Bests are separate per mode, length, word list, punctuation, numbers, and input type (physical or touch).
 - Practice drills are saved but never count toward test bests.
 - The first valid result of a setup is not labeled a new best.
+- Statistics are shown per input type. Invalid results count toward tests completed, time typed, and history, not toward averages, bests, trends, or weak keys.
+- Trends use the last 50 valid tests.
 
 **Weak keys:** ranked by error rate over the last 50 sessions, only for keys with at least 20 attempts. With too little data, the drill says so and offers a normal drill.
 
