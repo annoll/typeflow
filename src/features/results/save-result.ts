@@ -1,25 +1,13 @@
-import type { TestMode, TestResult } from "@/features/typing/engine/types";
-import type { TestPreferences } from "@/lib/preferences";
-import { createSessionRecord } from "./session-record";
+import type { SessionRecord } from "@/lib/db/session-repository";
+import { isNewBest } from "./personal-best";
 
+/** Saving the same record again is safe, so this can be retried. */
 export async function saveResult(
-  result: TestResult,
-  mode: TestMode,
-  preferences: TestPreferences,
-): Promise<void> {
-  const record = createSessionRecord({
-    result,
-    mode,
-    preferences,
-    input: window.matchMedia("(pointer: coarse)").matches
-      ? "touch"
-      : "physical",
-    // `crypto.randomUUID` is missing on plain-HTTP pages.
-    id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`,
-    createdAt: new Date().toISOString(),
-  });
-
+  record: SessionRecord,
+): Promise<{ isNewBest: boolean }> {
   // Loaded on the first save, so Dexie doesn't slow down the test screen.
   const { sessionRepository } = await import("@/lib/db/dexie-repository");
+  const history = await sessionRepository.list();
   await sessionRepository.save(record);
+  return { isNewBest: isNewBest(history, record) };
 }

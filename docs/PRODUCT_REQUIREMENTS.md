@@ -166,6 +166,7 @@ These are the single source of truth.
 - A result with accuracy under 50% or an idle gap over 5 seconds is shown but marked invalid. It does not affect bests or averages.
 - Bests are separate per mode, length, word list, punctuation, numbers, and input type (physical or touch).
 - Practice drills are saved but never count toward test bests.
+- The first valid result of a setup is not labeled a new best.
 
 **Weak keys:** ranked by error rate over the last 50 sessions, only for keys with at least 20 attempts. With too little data, the drill says so and offers a normal drill.
 

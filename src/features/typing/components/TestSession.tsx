@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ResultSummary } from "@/features/results/ResultSummary";
-import { saveResult } from "@/features/results/save-result";
+import { useSaveResult } from "@/features/results/useSaveResult";
 import { MAX_EXTRA_CHARS } from "../engine/constants";
 import { getResult } from "../engine/engine";
 import type { TestPreferences } from "@/lib/preferences";
@@ -37,21 +37,17 @@ export function TestSession({ preferences, focusOnStart }: TestSessionProps) {
   const typedWord = state.typed[state.currentIndex] ?? "";
   const nextChar = word[typedWord.length] ?? " ";
 
+  const { isNewBest, hasFailed, retry } = useSaveResult({
+    testId,
+    result,
+    mode: state.mode,
+    preferences,
+  });
+
   function restartTest() {
     setTestId((id) => id + 1);
     restart();
   }
-
-  // Keyed by test, because effects run again when you return to this page.
-  const savedTestRef = useRef<number | null>(null);
-  useEffect(() => {
-    if (state.status !== "finished" || savedTestRef.current === testId) return;
-    savedTestRef.current = testId;
-
-    saveResult(getResult(state), state.mode, preferences).catch((error) => {
-      console.warn("Couldn't save this result.", error);
-    });
-  }, [state, testId, preferences]);
 
   useHideChrome(state.status === "running");
   useTestControls(inputRef, restartTest);
@@ -81,14 +77,18 @@ export function TestSession({ preferences, focusOnStart }: TestSessionProps) {
       {/* Always mounted, so screen readers hear each change. */}
       <p role="status" className="sr-only">
         {result
-          ? `Test finished. ${Math.round(result.wpm)} words per minute, ${Math.floor(result.accuracy)}% accuracy.`
+          ? `Test finished. ${Math.round(result.wpm)} words per minute, ${Math.floor(result.accuracy)}% accuracy.${isNewBest ? " New personal best." : ""}`
           : state.status === "running"
             ? "Test started."
             : ""}
       </p>
 
       {result ? (
-        <ResultSummary result={result} />
+        <ResultSummary
+          result={result}
+          isNewBest={isNewBest}
+          onRetrySave={hasFailed ? retry : undefined}
+        />
       ) : (
         <p>
           <span className="block text-caption font-medium text-text-muted">

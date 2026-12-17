@@ -2,7 +2,18 @@ import { MetricStat } from "@/components/ui/MetricStat";
 import type { TestResult } from "@/features/typing/engine/types";
 import { formatResult, INVALID_REASON_TEXT, mostMissed } from "./summarize";
 
-export function ResultSummary({ result }: { result: TestResult }) {
+type ResultSummaryProps = {
+  result: TestResult;
+  isNewBest: boolean;
+  /** Set only when saving failed. */
+  onRetrySave?: () => void;
+};
+
+export function ResultSummary({
+  result,
+  isNewBest,
+  onRetrySave,
+}: ResultSummaryProps) {
   const values = formatResult(result);
   const missedKeys = mostMissed(result.keyStats);
 
@@ -11,6 +22,25 @@ export function ResultSummary({ result }: { result: TestResult }) {
       <h2 id="results-title" className="sr-only">
         Results
       </h2>
+
+      {onRetrySave && (
+        <div role="alert" className="flex flex-wrap items-center gap-3">
+          <p className="text-small text-error">
+            Couldn&apos;t save this result.
+          </p>
+          <button
+            type="button"
+            onClick={onRetrySave}
+            className="min-h-11 rounded-md border border-border-strong px-4 text-small font-medium"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
+      {isNewBest && (
+        <p className="text-small font-medium text-success">New best</p>
+      )}
 
       {result.invalidReasons.length > 0 && (
         <p className="text-small text-warning">
