@@ -3,10 +3,13 @@
 import { useEffect, useState } from "react";
 import { MAX_EXTRA_CHARS } from "../engine/constants";
 import { getResult } from "../engine/engine";
-import type { Preferences } from "@/lib/preferences";
+import type { TestPreferences } from "@/lib/preferences";
+import { usePreferences } from "@/lib/preferences-store";
 import { useHideChrome } from "../hooks/useHideChrome";
+import { useKeyFlash } from "../hooks/useKeyFlash";
 import { useTestControls } from "../hooks/useTestControls";
 import { useTypingTest } from "../hooks/useTypingTest";
+import { OnScreenKeyboard } from "./OnScreenKeyboard";
 import { TypingArea } from "./TypingArea";
 import { TypingInput } from "./TypingInput";
 
@@ -40,7 +43,7 @@ function RestartButton({
 }
 
 type TestSessionProps = {
-  preferences: Preferences;
+  preferences: TestPreferences;
   focusOnStart: boolean;
 };
 
@@ -54,6 +57,11 @@ export function TestSession({ preferences, focusOnStart }: TestSessionProps) {
   const isFinished = state.status === "finished";
   const result = isFinished ? getResult(state) : null;
   const word = state.words[state.currentIndex] ?? "";
+  // Read here, not passed in, so switching it doesn't restart the test.
+  const keyboardMode = usePreferences((store) => store.testKeyboard);
+  const [press, flash] = useKeyFlash();
+  const typedWord = state.typed[state.currentIndex] ?? "";
+  const nextChar = word[typedWord.length] ?? " ";
 
   function restartTest() {
     setTestId((id) => id + 1);
@@ -79,8 +87,12 @@ export function TestSession({ preferences, focusOnStart }: TestSessionProps) {
         }
       : { label: "Words", value: `${state.currentIndex}/${state.mode.count}` };
 
+  const isKeyboardShown = keyboardMode !== "off";
+
   return (
-    <div className="flex flex-col gap-6">
+    <div
+      className={`flex flex-col gap-6 ${isKeyboardShown ? "[@media(max-height:760px)]:gap-3" : ""}`}
+    >
       {result ? (
         <div role="status" className="font-mono">
           <p className="text-display font-semibold">
@@ -121,7 +133,10 @@ export function TestSession({ preferences, focusOnStart }: TestSessionProps) {
         <TypingInput
           ref={inputRef}
           maxLength={word.length + MAX_EXTRA_CHARS + 1}
-          onInput={handleInput}
+          onInput={(value, inputType) => {
+            const pressed = handleInput(value, inputType);
+            if (pressed) flash(pressed);
+          }}
           onCapsLockChange={setIsCapsLockOn}
           onFocusChange={(focused) => {
             setIsFocused(focused);
@@ -159,10 +174,19 @@ export function TestSession({ preferences, focusOnStart }: TestSessionProps) {
           delay={isFinished ? RESTART_DELAY_MS : 0}
           onClick={restartTest}
         />
-        <p className="text-small text-text-muted pointer-coarse:hidden">
+        <p
+          className={`text-small text-text-muted pointer-coarse:hidden ${isKeyboardShown ? "[@media(max-height:760px)]:hidden" : ""}`}
+        >
           Esc to restart
         </p>
       </div>
+
+      {keyboardMode !== "off" && !isFinished && (
+        <OnScreenKeyboard
+          press={press}
+          nextChar={keyboardMode === "guide" ? nextChar : undefined}
+        />
+      )}
     </div>
   );
 }

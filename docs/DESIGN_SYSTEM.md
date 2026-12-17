@@ -90,7 +90,7 @@ Shadow only on floating layers (menus, dialogs). The one exception is the presse
 | **MetricStat** | `caption` label over mono value. |
 | **ResultSummary** | WPM and accuracy large, the rest secondary. |
 | **Chart** | One accent line, muted gridlines, text summary for screen readers. |
-| **OnScreenKeyboard** | Desktop only (1024px and up). Modes: Off, Glow, Guide. Keys 44×42px, 6px gap, `radius-md`, `surface` fill, 1px `border` with 3px bottom edge. Pressed correct: `accent` fill, `accent-fg`, 16px `accent` glow, 2px press. Pressed wrong: same in `error`. Guide: next key has `accent` border and bold label. Glow lasts 140ms. Reduced motion: color change only. Hidden from screen readers. |
+| **OnScreenKeyboard** | Desktop only (1024px and up, with a mouse or trackpad). Modes: Off, Glow, Guide. Keys 44×42px (30px high when the screen is under 760px tall), 6px gap, `radius-md`, `surface` fill, 1px `border` with 3px bottom edge. Pressed correct: `accent` fill, `accent-fg`, 16px `accent` glow, 2px press. Pressed wrong: same in `error`. Guide: next key has `accent` border and bold label. Glow lasts 140ms. Reduced motion: color change only. Hidden from screen readers. |
 | **Card** | `surface`, 1px `border`, `radius-lg`, 16px or 24px padding. Never around the typing area. |
 | **Dialog** | For destructive confirmations only. Focus trapped, Esc closes. |
 | **Toast** | Short confirmations such as "Data exported". |

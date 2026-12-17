@@ -43,6 +43,11 @@ export function createTest(
   };
 }
 
+/** A space is right only when the whole word matches. */
+export function isCorrectChar(input: string, word: string, char: string) {
+  return char === " " ? input === word : char === word[input.length];
+}
+
 export function getElapsedMs(state: TestState, at: number): number {
   if (state.segmentStartedAt === null) return state.elapsedMs;
   return state.elapsedMs + Math.max(0, at - state.segmentStartedAt);
@@ -105,7 +110,7 @@ function typeChar(state: TestState, char: string, at: number): TestState {
   if (current.status === "finished") return current;
 
   const expected = isSpace ? undefined : word[input.length];
-  const isCorrect = isSpace ? input === word : char === expected;
+  const isCorrect = isCorrectChar(input, word, char);
   const elapsed = getElapsedMs(current, at);
   const next: TestState = {
     ...current,

@@ -3,10 +3,12 @@
 import { useEffect, useReducer, useRef } from "react";
 import { COMMON_1000 } from "@/data/words/common-1000";
 import { COMMON_200 } from "@/data/words/common-200";
-import type { Preferences } from "@/lib/preferences";
-import { createTest, testReducer } from "../engine/engine";
+import type { TestPreferences } from "@/lib/preferences";
+import { createTest, isCorrectChar, testReducer } from "../engine/engine";
 import { generateWords } from "../engine/generate-words";
 import type { TestMode } from "../engine/types";
+import type { KeyPress } from "./useKeyFlash";
+import { keysForChar } from "../keyboard/layout";
 import { diffInput, SENTINEL } from "../input/diff-input";
 
 const BATCH_SIZE = 80;
@@ -15,7 +17,7 @@ const TICK_MS = 100;
 const LISTS = { common200: COMMON_200, common1000: COMMON_1000 };
 
 /** The caller remounts the test (new `key`) when preferences change. */
-export function useTypingTest(preferences: Preferences) {
+export function useTypingTest(preferences: TestPreferences) {
   const { wordList, punctuation, numbers, count, seconds } = preferences;
   const mode: TestMode =
     preferences.mode === "time"
@@ -47,7 +49,8 @@ export function useTypingTest(preferences: Preferences) {
     return () => window.clearInterval(timer);
   }, [state.status]);
 
-  function handleInput(value: string, inputType: string) {
+  /** Returns the key that was pressed, for the on-screen keyboard. */
+  function handleInput(value: string, inputType: string): KeyPress | null {
     const result = diffInput(bufferRef.current, value, inputType);
     bufferRef.current = result.value;
 
@@ -64,6 +67,20 @@ export function useTypingTest(preferences: Preferences) {
         words: newWords(state.words.at(-1)),
       });
     }
+
+    const last = result.actions.at(-1);
+    if (!last) return null;
+    if (last.type === "delete") {
+      return { keys: ["backspace"], isCorrect: true };
+    }
+    return {
+      keys: keysForChar(last.char),
+      isCorrect: isCorrectChar(
+        state.typed[state.currentIndex] ?? "",
+        state.words[state.currentIndex] ?? "",
+        last.char,
+      ),
+    };
   }
 
   function restart() {

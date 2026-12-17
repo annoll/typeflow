@@ -1,6 +1,7 @@
 export const TIME_OPTIONS = [15, 30, 60, 120] as const;
 export const WORD_OPTIONS = [10, 25, 50, 100] as const;
 export const WORD_LISTS = ["common200", "common1000"] as const;
+export const KEYBOARD_MODES = ["off", "glow", "guide"] as const;
 
 export type Preferences = {
   mode: "time" | "words";
@@ -9,7 +10,12 @@ export type Preferences = {
   wordList: (typeof WORD_LISTS)[number];
   punctuation: boolean;
   numbers: boolean;
+  /** On-screen keyboard. Practice drills will save their own. */
+  testKeyboard: (typeof KEYBOARD_MODES)[number];
 };
+
+/** Changing any of these starts a new test. */
+export type TestPreferences = Omit<Preferences, "testKeyboard">;
 
 export const DEFAULT_PREFERENCES: Preferences = {
   mode: "time",
@@ -18,6 +24,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   wordList: "common200",
   punctuation: false,
   numbers: false,
+  testKeyboard: "off",
 };
 
 function oneOf<T>(options: readonly T[], value: unknown, fallback: T): T {
@@ -39,5 +46,10 @@ export function parsePreferences(data: unknown): Preferences {
     wordList: oneOf(WORD_LISTS, saved.wordList, fallback.wordList),
     punctuation: flag(saved.punctuation),
     numbers: flag(saved.numbers),
+    testKeyboard: oneOf(
+      KEYBOARD_MODES,
+      saved.testKeyboard,
+      fallback.testKeyboard,
+    ),
   };
 }
