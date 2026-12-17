@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TestResult } from "@/features/typing/engine/types";
-import { formatResult, mostMissed } from "./summarize";
+import { describeSamples, formatResult, mostMissed } from "./summarize";
 
 describe("mostMissed", () => {
   it("ranks by errors, then by error rate, and skips clean keys", () => {
@@ -42,5 +42,18 @@ describe("formatResult", () => {
       chars: "150/1/2/3",
       time: "30s",
     });
+  });
+});
+
+describe("describeSamples", () => {
+  it("states the range and length", () => {
+    const samples = [
+      { second: 1, rawWpm: 48, errors: 0 },
+      { second: 2, rawWpm: 72, errors: 1 },
+    ];
+
+    expect(describeSamples(samples)).toBe(
+      "Raw WPM for each of 2 seconds, from a low of 48 to a high of 72.",
+    );
   });
 });

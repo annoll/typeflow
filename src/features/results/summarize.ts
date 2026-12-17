@@ -1,6 +1,7 @@
 import type {
   InvalidReason,
   KeyStat,
+  SecondSample,
   TestResult,
 } from "@/features/typing/engine/types";
 
@@ -22,6 +23,12 @@ export function mostMissed(
     .sort(([, a], [, b]) => b.errors - a.errors || rate(b) - rate(a))
     .slice(0, limit)
     .map(([key]) => key);
+}
+
+/** The chart in words, for screen readers. */
+export function describeSamples(samples: readonly SecondSample[]): string {
+  const speeds = samples.map((sample) => Math.round(sample.rawWpm));
+  return `Raw WPM for each of ${speeds.length} seconds, from a low of ${Math.min(...speeds)} to a high of ${Math.max(...speeds)}.`;
 }
 
 /** Accuracy is rounded down so 99.6% is never shown as 100%. */

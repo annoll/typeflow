@@ -1,6 +1,15 @@
+import dynamic from "next/dynamic";
 import { MetricStat } from "@/components/ui/MetricStat";
 import type { TestResult } from "@/features/typing/engine/types";
-import { formatResult, INVALID_REASON_TEXT, mostMissed } from "./summarize";
+import {
+  describeSamples,
+  formatResult,
+  INVALID_REASON_TEXT,
+  mostMissed,
+} from "./summarize";
+
+// Recharts is large, so it loads only when results are shown.
+const WpmChart = dynamic(() => import("./WpmChart"), { ssr: false });
 
 type ResultSummaryProps = {
   result: TestResult;
@@ -57,15 +66,31 @@ export function ResultSummary({
         <MetricStat label="Accuracy" value={values.accuracy} size="large" />
       </dl>
 
-      <dl className="grid grid-cols-2 gap-4 sm:flex sm:gap-12">
-        <MetricStat label="Raw WPM" value={values.rawWpm} />
-        <MetricStat label="Consistency" value={values.consistency} />
-        <MetricStat
-          label="Correct / wrong / extra / missed"
-          value={values.chars}
-        />
-        <MetricStat label="Time" value={values.time} />
-      </dl>
+      {/* Phones show the numbers above the chart. */}
+      <div className="flex flex-col-reverse gap-6 sm:flex-col">
+        {/* A line needs at least two points. */}
+        {result.samples.length > 1 && (
+          <figure>
+            <figcaption className="mb-2 text-caption font-medium text-text-muted">
+              Raw WPM over time
+            </figcaption>
+            <p className="sr-only">{describeSamples(result.samples)}</p>
+            {/* Fixed height, so nothing moves when the chart arrives. */}
+            <div aria-hidden="true" className="h-40 font-mono lg:h-48">
+              <WpmChart samples={result.samples} />
+            </div>
+          </figure>
+        )}
+        <dl className="grid grid-cols-2 gap-4 sm:flex sm:gap-12">
+          <MetricStat label="Raw WPM" value={values.rawWpm} />
+          <MetricStat label="Consistency" value={values.consistency} />
+          <MetricStat
+            label="Correct / wrong / extra / missed"
+            value={values.chars}
+          />
+          <MetricStat label="Time" value={values.time} />
+        </dl>
+      </div>
 
       <div>
         <h3 className="text-caption font-medium text-text-muted">
