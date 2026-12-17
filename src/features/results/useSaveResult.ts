@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { TestMode, TestResult } from "@/features/typing/engine/types";
 import type { SessionRecord } from "@/lib/db/session-repository";
+import { currentInputType } from "@/lib/input-type";
 import type { TestPreferences } from "@/lib/preferences";
 import { saveResult } from "./save-result";
 import { createSessionRecord } from "./session-record";
@@ -25,9 +26,7 @@ function newRecord(
     result,
     mode,
     preferences,
-    input: window.matchMedia("(pointer: coarse)").matches
-      ? "touch"
-      : "physical",
+    input: currentInputType(),
     // `crypto.randomUUID` is missing on plain-HTTP pages.
     id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`,
     createdAt: new Date().toISOString(),
