@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { SessionRecord } from "@/lib/db/session-repository";
 import {
+  accuracyDomain,
   describeSetup,
   formatTimeTyped,
   personalBests,
@@ -8,6 +9,7 @@ import {
   testsFor,
   trendPoints,
   weakKeys,
+  wpmDomain,
 } from "./compute-stats";
 
 const make = (changes: Partial<SessionRecord> = {}): SessionRecord => ({
@@ -137,5 +139,17 @@ describe("labels", () => {
     expect(formatTimeTyped(45_000)).toBe("45s");
     expect(formatTimeTyped(32 * 60_000)).toBe("32m");
     expect(formatTimeTyped(65 * 60_000)).toBe("1h 5m");
+  });
+});
+
+describe("chart domains", () => {
+  it("rounds WPM bounds outward", () => {
+    expect(wpmDomain([53, 72])).toEqual([50, 90]);
+    expect(wpmDomain([60, 60])).toEqual([60, 80]);
+  });
+
+  it("keeps accuracy from 90 or lower up to 100", () => {
+    expect(accuracyDomain([97, 99])).toEqual([90, 100]);
+    expect(accuracyDomain([74, 99])).toEqual([70, 100]);
   });
 });

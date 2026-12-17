@@ -1,6 +1,13 @@
 import { MetricStat } from "@/components/ui/MetricStat";
 import type { SessionRecord } from "@/lib/db/session-repository";
-import { formatTimeTyped, summarizeTests } from "./compute-stats";
+import {
+  accuracyDomain,
+  formatTimeTyped,
+  summarizeTests,
+  trendPoints,
+  wpmDomain,
+} from "./compute-stats";
+import { TrendChart } from "./TrendChart";
 
 /** A dash until there is a valid test to measure. */
 const show = (value: number | null, suffix = "") =>
@@ -8,7 +15,10 @@ const show = (value: number | null, suffix = "") =>
 
 export function OverviewTab({ tests }: { tests: readonly SessionRecord[] }) {
   const summary = summarizeTests(tests);
-  const counted = tests.filter((test) => test.valid).length;
+  const points = trendPoints(tests);
+  const dates = points.map((point) => point.createdAt);
+  const speeds = points.map((point) => point.wpm);
+  const accuracies = points.map((point) => point.accuracy);
   const items = [
     { label: "Tests completed", value: String(summary.completed) },
     { label: "Time typed", value: formatTimeTyped(summary.timeMs) },
@@ -31,10 +41,27 @@ export function OverviewTab({ tests }: { tests: readonly SessionRecord[] }) {
           <MetricStat key={item.label} {...item} size="title" />
         ))}
       </dl>
-      {counted < 2 && (
+      {points.length < 2 ? (
         <p className="text-small text-text-muted">
           Trends appear after 2 counted tests.
         </p>
+      ) : (
+        <div className="grid gap-8 md:grid-cols-2">
+          <TrendChart
+            title="WPM"
+            unit=" WPM"
+            values={speeds}
+            dates={dates}
+            domain={wpmDomain(speeds)}
+          />
+          <TrendChart
+            title="Accuracy"
+            unit="%"
+            values={accuracies}
+            dates={dates}
+            domain={accuracyDomain(accuracies)}
+          />
+        </div>
       )}
     </div>
   );

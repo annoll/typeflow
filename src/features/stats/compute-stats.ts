@@ -47,6 +47,18 @@ export function trendPoints(tests: readonly SessionRecord[]) {
     .map(({ createdAt, wpm, accuracy }) => ({ createdAt, wpm, accuracy }));
 }
 
+/** Round bounds in steps of 20, so the gridlines are whole numbers. */
+export function wpmDomain(values: readonly number[]): [number, number] {
+  const low = Math.floor(Math.min(...values) / 10) * 10;
+  const steps = Math.max(1, Math.ceil((Math.max(...values) - low) / 20));
+  return [low, low + steps * 20];
+}
+
+/** Starts at 90 or lower, so small changes don't look dramatic. */
+export function accuracyDomain(values: readonly number[]): [number, number] {
+  return [Math.min(90, Math.floor(Math.min(...values) / 10) * 10), 100];
+}
+
 export type WeakKey = {
   key: string;
   attempts: number;

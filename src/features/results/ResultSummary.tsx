@@ -9,7 +9,10 @@ import {
 } from "./summarize";
 
 // Recharts is large, so it loads only when results are shown.
-const WpmChart = dynamic(() => import("./WpmChart"), { ssr: false });
+const SingleLineChart = dynamic(
+  () => import("@/components/charts/SingleLineChart"),
+  { ssr: false },
+);
 
 type ResultSummaryProps = {
   result: TestResult;
@@ -77,7 +80,15 @@ export function ResultSummary({
             <p className="sr-only">{describeSamples(result.samples)}</p>
             {/* Fixed height, so nothing moves when the chart arrives. */}
             <div aria-hidden="true" className="h-40 font-mono lg:h-48">
-              <WpmChart samples={result.samples} />
+              <SingleLineChart
+                name="Raw WPM"
+                points={result.samples.map((sample) => ({
+                  x: sample.second,
+                  y: sample.rawWpm,
+                }))}
+                formatLabel={(second) => `Second ${second}`}
+                formatTick={(second) => `${second}s`}
+              />
             </div>
           </figure>
         )}
