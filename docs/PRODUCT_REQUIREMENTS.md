@@ -166,6 +166,9 @@ These are the single source of truth.
 - A result with accuracy under 50% or an idle gap over 5 seconds is shown but marked invalid. It does not affect bests or averages.
 - Bests are separate per mode, length, word list, punctuation, numbers, and input type (physical or touch).
 - Practice drills are saved but never count toward test bests.
+- Drills have a fixed length of 25 words and no timer.
+- Home, top, and bottom row drills use random letter groups (2 to 6 letters) from that row. The all-rows drill uses words from the Common 1000 list.
+- The weak-key drill uses Common 1000 words with the most weak-key letters, and only letter keys.
 - The first valid result of a setup is not labeled a new best.
 - Statistics are shown per input type. Invalid results count toward tests completed, time typed, and history, not toward averages, bests, trends, or weak keys.
 - Trends use the last 50 valid tests.
