@@ -68,11 +68,7 @@ export type WeakKey = {
 };
 
 /** Includes drills, which are practice on the same keys. */
-export function weakKeys(
-  records: readonly SessionRecord[],
-  input: InputType,
-  limit = 5,
-): WeakKey[] {
+function keyTotals(records: readonly SessionRecord[], input: InputType) {
   const totals = new Map<string, { attempts: number; errors: number }>();
   const recent = records
     .filter((r) => r.valid && r.input === input)
@@ -88,7 +84,25 @@ export function weakKeys(
     }
   }
 
-  return [...totals]
+  return totals;
+}
+
+/** False until some key has been typed often enough to judge. */
+export function hasKeyData(
+  records: readonly SessionRecord[],
+  input: InputType,
+): boolean {
+  return [...keyTotals(records, input).values()].some(
+    (total) => total.attempts >= MIN_KEY_ATTEMPTS,
+  );
+}
+
+export function weakKeys(
+  records: readonly SessionRecord[],
+  input: InputType,
+  limit = 5,
+): WeakKey[] {
+  return [...keyTotals(records, input)]
     .filter(([, t]) => t.attempts >= MIN_KEY_ATTEMPTS && t.errors > 0)
     .map(([key, t]) => ({
       key,

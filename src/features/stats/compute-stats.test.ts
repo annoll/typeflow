@@ -4,6 +4,7 @@ import {
   accuracyDomain,
   describeSetup,
   formatTimeTyped,
+  hasKeyData,
   personalBests,
   summarizeTests,
   testsFor,
@@ -151,5 +152,15 @@ describe("chart domains", () => {
   it("keeps accuracy from 90 or lower up to 100", () => {
     expect(accuracyDomain([97, 99])).toEqual([90, 100]);
     expect(accuracyDomain([74, 99])).toEqual([70, 100]);
+  });
+});
+
+describe("hasKeyData", () => {
+  it("needs one key with enough attempts", () => {
+    const few = make({ keyStats: { a: { attempts: 19, errors: 0 } } });
+    const more = make({ keyStats: { a: { attempts: 1, errors: 0 } } });
+
+    expect(hasKeyData([few], "physical")).toBe(false);
+    expect(hasKeyData([few, more], "physical")).toBe(true);
   });
 });

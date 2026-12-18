@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import { formatDate } from "./format-date";
 
 const SingleLineChart = dynamic(
   () => import("@/components/charts/SingleLineChart"),
@@ -13,9 +14,6 @@ type TrendChartProps = {
   domain: [number, number];
   unit: string;
 };
-
-const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString("en", { month: "short", day: "numeric" });
 
 export function TrendChart({
   title,

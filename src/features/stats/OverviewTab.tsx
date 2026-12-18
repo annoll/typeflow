@@ -6,14 +6,24 @@ import {
   summarizeTests,
   trendPoints,
   wpmDomain,
+  testsFor,
+  type InputType,
 } from "./compute-stats";
 import { TrendChart } from "./TrendChart";
+import { WeakKeys } from "./WeakKeys";
 
 /** A dash until there is a valid test to measure. */
 const show = (value: number | null, suffix = "") =>
   value === null ? "–" : `${Math.round(value)}${suffix}`;
 
-export function OverviewTab({ tests }: { tests: readonly SessionRecord[] }) {
+type OverviewTabProps = {
+  /** Every session, because weak keys also learn from drills. */
+  records: readonly SessionRecord[];
+  input: InputType;
+};
+
+export function OverviewTab({ records, input }: OverviewTabProps) {
+  const tests = testsFor(records, input);
   const summary = summarizeTests(tests);
   const points = trendPoints(tests);
   const dates = points.map((point) => point.createdAt);
@@ -63,6 +73,7 @@ export function OverviewTab({ tests }: { tests: readonly SessionRecord[] }) {
           />
         </div>
       )}
+      <WeakKeys records={records} input={input} />
     </div>
   );
 }

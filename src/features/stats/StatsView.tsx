@@ -6,7 +6,9 @@ import { StorageBanner } from "@/features/results/StorageBanner";
 import type { SessionRecord } from "@/lib/db/session-repository";
 import { currentInputType } from "@/lib/input-type";
 import { testsFor, type InputType } from "./compute-stats";
+import { BestsTab } from "./BestsTab";
 import { EmptyStats } from "./EmptyStats";
+import { HistoryTab } from "./HistoryTab";
 import { OverviewTab } from "./OverviewTab";
 import { StatsSkeleton } from "./StatsSkeleton";
 import { useSessions } from "./useSessions";
@@ -60,9 +62,12 @@ function StatsContent({ records }: { records: readonly SessionRecord[] }) {
           message={`No tests with a ${input} keyboard yet. Switch the keyboard type or finish a test.`}
         />
       ) : section === "overview" ? (
-        <OverviewTab tests={tests} />
+        <OverviewTab records={records} input={input} />
+      ) : section === "bests" ? (
+        <BestsTab tests={tests} />
       ) : (
-        <p className="text-text-muted">This section is not built yet.</p>
+        // The key starts the list from the top when the keyboard type changes.
+        <HistoryTab key={input} tests={tests} />
       )}
     </div>
   );
